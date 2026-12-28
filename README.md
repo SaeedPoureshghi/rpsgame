@@ -83,6 +83,11 @@ Optional, to publish the source on BscScan (needs `ETHERSCAN_API_KEY`; replace b
 pnpm --dir contracts exec hardhat verify --network bscTestnet CONTRACT_ADDRESS 3600 FEE_RECIPIENT_ADDRESS
 ```
 
+## Sharing
+
+Link previews use `web/public/og.png` and the address in `web/.env.production`. `promo/square.png` is a square
+version for posts. To redraw both, edit `web/og/card.html` and run `bash web/og/render.sh` (needs Microsoft Edge).
+
 ## Limits
 
 - The contract has not been audited. Do not use it with real money.
