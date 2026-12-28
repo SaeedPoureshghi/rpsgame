@@ -112,7 +112,13 @@ export function App() {
         )}
       </main>
 
-      <footer>Playing on {chain.name}. Test tokens only, no real value.</footer>
+      <footer>
+        Playing on {chain.name}. Test tokens only, no real value.
+        <br />
+        <a href="https://github.com/SaeedPoureshghi/rpsgame" target="_blank" rel="noreferrer">
+          Source code on GitHub
+        </a>
+      </footer>
       <Toasts />
     </>
   );

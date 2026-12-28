@@ -83,6 +83,11 @@ Optional, to publish the source on BscScan (needs `ETHERSCAN_API_KEY`; replace b
 pnpm --dir contracts exec hardhat verify --network bscTestnet CONTRACT_ADDRESS 3600 FEE_RECIPIENT_ADDRESS
 ```
 
+## Deploy with Coolify
+
+Use the Dockerfile build pack with base directory `/web` and port `80`. Set the build variable `VITE_SITE_URL`
+to the site's public address, without a trailing slash.
+
 ## Sharing
 
 Link previews use `web/public/og.png` and the address in `web/.env.production`. `promo/square.png` is a square
