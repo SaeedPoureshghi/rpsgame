@@ -1,0 +1,32 @@
+import { parseAbi } from "viem";
+
+// Keep in step with contracts/contracts/RockPaperScissors.sol
+export const abi = parseAbi([
+  "struct Game { address creator; address joiner; address invited; address winner; uint256 stake; bytes32 commitment; bytes32 nonce; uint64 revealDeadline; uint8 creatorMove; uint8 joinerMove; uint8 state; }",
+  "function revealWindow() view returns (uint256)",
+  "function feeRecipient() view returns (address)",
+  "error ZeroStake()",
+  "function gameCount() view returns (uint256)",
+  "function balances(address) view returns (uint256)",
+  "function getGame(uint256 id) view returns (Game)",
+  "function getGames(uint256 start, uint256 count) view returns (Game[])",
+  "function createGame(bytes32 commitment, bytes32 nonce, address invited) payable returns (uint256)",
+  "function joinGame(uint256 id, uint8 move) payable",
+  "function reveal(uint256 id, uint8 move, bytes32 salt)",
+  "function claimTimeout(uint256 id)",
+  "function cancelGame(uint256 id)",
+  "function withdraw()",
+  "event GameCreated(uint256 indexed id, address indexed creator, address indexed invited, uint256 stake)",
+  "error WrongState()",
+  "error NotCreator()",
+  "error NotInvited()",
+  "error OwnGame()",
+  "error WrongStake()",
+  "error InvalidMove()",
+  "error EmptyCommitment()",
+  "error BadReveal()",
+  "error DeadlinePassed()",
+  "error DeadlineNotPassed()",
+  "error NothingToWithdraw()",
+  "error TransferFailed()",
+]);
